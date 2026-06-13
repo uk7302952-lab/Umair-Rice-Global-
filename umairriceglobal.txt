@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Umair Rice Global</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Georgia', serif; background: #0a1628; color: #e8dcc8; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border-bottom: 1px solid rgba(212,175,55,0.2); }
+  .logo { font-size: 1.3rem; font-weight: bold; color: #d4af37; letter-spacing: 2px; }
+  .logo span { color: #e8dcc8; }
+  nav a { color: #e8dcc8; text-decoration: none; margin-left: 30px; font-size: 0.85rem; letter-spacing: 1px; opacity: 0.8; }
+  nav a:hover { color: #d4af37; opacity: 1; }
+  .hero { text-align: center; padding: 100px 20px 80px; background: linear-gradient(180deg, #0a1628 0%, #0d1f3c 100%); position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at center, rgba(212,175,55,0.08) 0%, transparent 70%); }
+  .hero-tag { font-size: 0.75rem; letter-spacing: 4px; color: #d4af37; text-transform: uppercase; margin-bottom: 20px; }
+  .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: normal; line-height: 1.2; margin-bottom: 20px; color: #f5f0e8; }
+  .hero h1 em { font-style: italic; color: #d4af37; }
+  .hero p { font-size: 1rem; opacity: 0.7; max-width: 500px; margin: 0 auto 40px; line-height: 1.7; font-family: 'Arial', sans-serif; }
+  .btn { display: inline-block; padding: 14px 36px; background: #d4af37; color: #0a1628; text-decoration: none; font-size: 0.85rem; letter-spacing: 2px; font-weight: bold; font-family: 'Arial', sans-serif; }
+  .btn:hover { background: #e8c84a; }
+  .section { padding: 80px 40px; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 0.7rem; letter-spacing: 4px; color: #d4af37; text-transform: uppercase; margin-bottom: 40px; text-align: center; }
+  .varieties { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: rgba(212,175,55,0.15); border: 1px solid rgba(212,175,55,0.15); }
+  .variety { background: #0d1f3c; padding: 36px 24px; text-align: center; }
+  .variety img { width: 100%; height: 160px; object-fit: cover; margin-bottom: 16px; filter: brightness(0.85); }
+  .variety-name { font-size: 1rem; color: #d4af37; margin-bottom: 8px; letter-spacing: 1px; }
+  .variety-desc { font-size: 0.8rem; opacity: 0.6; font-family: 'Arial', sans-serif; line-height: 1.5; }
+  .why { background: #0d1f3c; padding: 80px 40px; text-align: center; }
+  .why h2 { font-size: 1.8rem; font-weight: normal; margin-bottom: 50px; color: #f5f0e8; }
+  .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; max-width: 900px; margin: 0 auto; }
+  .point-num { font-size: 2rem; color: rgba(212,175,55,0.3); font-family: 'Arial', sans-serif; margin-bottom: 10px; }
+  .point-title { font-size: 0.9rem; color: #d4af37; margin-bottom: 8px; letter-spacing: 1px; }
+  .point-text { font-size: 0.8rem; opacity: 0.6; font-family: 'Arial', sans-serif; line-height: 1.6; }
+  .markets { padding: 80px 40px; text-align: center; max-width: 900px; margin: 0 auto; }
+  .market-tags { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 30px; }
+  .tag { padding: 8px 20px; border: 1px solid rgba(212,175,55,0.4); font-size: 0.8rem; letter-spacing: 1px; color: #d4af37; font-family: 'Arial', sans-serif; }
+  .contact { background: #d4af37; padding: 80px 40px; text-align: center; }
+  .contact h2 { font-size: 2rem; color: #0a1628; margin-bottom: 10px; font-weight: normal; }
+  .contact p { color: #0a1628; opacity: 0.7; margin-bottom: 30px; font-family: 'Arial', sans-serif; }
+  .contact a { display: inline-block; padding: 14px 36px; background: #0a1628; color: #d4af37; text-decoration: none; font-size: 0.85rem; letter-spacing: 2px; font-weight: bold; font-family: 'Arial', sans-serif; }
+  .contact-email { margin-top: 20px; font-size: 0.85rem; color: #0a1628; opacity: 0.6; font-family: 'Arial', sans-serif; }
+  footer { padding: 30px 40px; text-align: center; font-size: 0.75rem; opacity: 0.4; font-family: 'Arial', sans-serif; border-top: 1px solid rgba(212,175,55,0.1); }
+  @media (max-width: 600px) { nav a { display: none; } .section { padding: 60px 20px; } }
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">UMAIR <span>RICE GLOBAL</span></div>
+  <div>
+    <a href="#varieties">Products</a>
+    <a href="#markets">Markets</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+<section class="hero">
+  <p class="hero-tag">Pakistani Rice — Global Supply</p>
+  <h1>Premium Rice.<br><em>Sourced. Exported.</em><br>Delivered.</h1>
+  <p>Connecting international buyers with the finest Pakistani rice varieties. Quality guaranteed, every shipment.</p>
+  <a href="#contact" class="btn">ENQUIRE NOW</a>
+</section>
+<section class="section" id="varieties">
+  <p class="section-label">Our Products</p>
+  <div class="varieties">
+    <div class="variety">
+      <img src="https://www.tradeindia.com/fp/images/catalogue/2023/05/25/10296887/pakistan-1121-basmati-white-rice-1685010147.jpg" alt="1121 Basmati Rice" onerror="this.src='https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&q=80'">
+      <div class="variety-name">1121 Basmati</div>
+      <div class="variety-desc">Extra long grain, aged aroma, premium export quality</div>
+    </div>
+    <div class="variety">
+      <img src="https://www.falakfoods.com/cdn/shop/files/FalakPremium_1_grande.jpg?v=1683533742" alt="Super Kernel Rice" onerror="this.src='https://images.unsplash.com/photo-1550367083-9fa5411cb303?w=400&q=80'">
+      <div class="variety-name">Super Kernel</div>
+      <div class="variety-desc">Slender grain, fragrant, top-tier Basmati variety</div>
+    </div>
+    <div class="variety">
+      <img src="https://www.tradeindia.com/fp/images/catalogue/2022/07/08/7553221/irri-6-long-grain-rice-from-pakistan-1657268340.jpg" alt="IRRI-6 Rice" onerror="this.src='https://images.unsplash.com/photo-1536304993881-ff86e0c9b27b?w=400&q=80'">
+      <div class="variety-name">IRRI-6 / C9</div>
+      <div class="variety-desc">Long grain white rice, bulk export, Africa & Middle East</div>
+    </div>
+    <div class="variety">
+      <img src="https://www.tradeindia.com/fp/images/catalogue/2021/09/14/5858503/super-fine-sella-rice-steam-white-rice-1631618963.jpg" alt="Super Fine Sella Rice" onerror="this.src='https://images.unsplash.com/photo-1602493339543-3448fd23c50b?w=400&q=80'">
+      <div class="variety-name">Super Fine Sella</div>
+      <div class="variety-desc">Parboiled, golden grain, high demand Gulf markets</div>
+    </div>
+    <div class="variety">
+      <img src="https://5.imimg.com/data5/SELLER/Default/2022/1/OI/FS/MW/3540082/1121-basmati-steam-rice-premium-quality-500x500.jpg" alt="Steam Rice" onerror="this.src='https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&q=80'">
+      <div class="variety-name">Steam Rice</div>
+      <div class="variety-desc">100% purity, premium processing, consistent quality</div>
+    </div>
+  </div>
+</section>
+<section class="why">
+  <h2>Why Work With Us</h2>
+  <div class="points">
+    <div>
+      <div class="point-num">01</div>
+      <div class="point-title">Quality Analysis</div>
+      <div class="point-text">Cooking analysis conducted before every shipment</div>
+    </div>
+    <div>
+      <div class="point-num">02</div>
+      <div class="point-title">Direct Sourcing</div>
+      <div class="point-text">Mill-direct procurement across Punjab & Sindh</div>
+    </div>
+    <div>
+      <div class="point-num">03</div>
+      <div class="point-title">Cash Transactions</div>
+      <div class="point-text">Fast, transparent, no hidden charges</div>
+    </div>
+    <div>
+      <div class="point-num">04</div>
+      <div class="point-title">Export Ready</div>
+      <div class="point-text">FCL shipments, documentation support included</div>
+    </div>
+  </div>
+</section>
+<section class="markets" id="markets">
+  <p class="section-label">Global Markets</p>
+  <div class="market-tags">
+    <span class="tag">ITALY</span>
+    <span class="tag">IRAN</span>
+    <span class="tag">SAUDI ARABIA</span>
+    <span class="tag">UAE</span>
+    <span class="tag">NIGERIA</span>
+    <span class="tag">GHANA</span>
+    <span class="tag">KENYA</span>
+    <span class="tag">BANGLADESH</span>
+    <span class="tag">UK</span>
+  </div>
+</section>
+<section class="contact" id="contact">
+  <h2>Ready to Order?</h2>
+  <p>Share your requirement — we respond within 24 hours.</p>
+  <a href="mailto:umairriceglobal@gmail.com">GET IN TOUCH</a>
+  <div class="contact-email">umairriceglobal@gmail.com</div>
+  <div class="contact-email" style="margin-top:10px;">📞 +92 323 8765991 &nbsp;|&nbsp; +92 314 6330438</div>
+  <div class="contact-email" style="margin-top:6px;">📍 Punjab, Pakistan</div>
+</section>
+<footer>© 2025 Umair Rice Global — Pakistani Rice Sourcing & Export Solutions</footer>
+</body>
+</html>
